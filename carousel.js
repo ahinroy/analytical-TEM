@@ -11,7 +11,7 @@ function renderCarousel() {
     const isNext = cards.length > 2 && index === (currentIndex + 1) % cards.length;
     const visible = isCurrent || isPrevious || isNext;
     const x = isCurrent ? 0 : isPrevious ? -radius : radius;
-    card.style.transform = `translateX(calc(-50% + ${x}px)) scale(${isCurrent ? 1 : 0.78})`;
+    card.style.transform = `translateX(-50%) translateX(${x}px) scale(${isCurrent ? 1 : 0.78})`;
     card.style.opacity = isCurrent ? 1 : visible ? 0.65 : 0;
     card.style.filter = isCurrent ? 'none' : 'blur(1px)';
     card.style.zIndex = isCurrent ? 3 : visible ? 1 : 0;
